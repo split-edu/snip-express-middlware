@@ -1,0 +1,98 @@
+### Ej
+
+GET http://localhost:8080/api/ej
+Content-Type: application/json
+
+###
+
+### Pogreska 1
+POST http://localhost:8080/api/greska
+Content-Type: application/json
+
+{
+  "ime": "sime"
+}
+
+###
+
+### Pogreska 2
+POST http://localhost:8080/api/greska-asinkrona
+Content-Type: application/json
+
+{
+  "ime": "sime"
+}
+
+###
+
+### Registracija korisnika
+POST http://localhost:8080/api/registracija
+Content-Type: application/json
+
+{
+  "ime": "sime",
+  "punoIme": "Sime Simic",
+  "lozinka": "korisnik234"
+}
+
+###
+
+### Prijava korisnika
+POST http://localhost:8080/api/prijava
+Content-Type: application/json
+
+{
+  "ime": "ante",
+  "lozinka": "admin123"
+}
+
+###
+
+### Pogrešna prijava korisnika
+POST http://localhost:8080/api/prijava
+Content-Type: application/json
+
+{
+  "ime": "ante",
+  "lozinka": "korisnik123"
+}
+
+###
+
+### Zaštićena ruta bez tokena
+GET http://localhost:8080/api/movies
+Accept: application/json
+
+###
+
+### Zaštićena ruta sa tokenom
+GET http://localhost:8080/api/movies
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZEtvcmlzbmlrYSI6ImFudGUiLCJ1bG9nYSI6ImFkbWluIiwiaWF0IjoxNzY4NDE0NjAxLCJleHAiOjE3Njg0MTgyMDF9.bvw3JEIXGns5h1YuRqSeUYv6_6L53iTrC9avanfdZ0c
+
+### Admin korisnik
+GET http://localhost:8080/api/provjera
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZEtvcmlzbmlrYSI6ImFudGUiLCJ1bG9nYSI6ImFkbWluIiwiaWF0IjoxNzY4NDE0OTY1LCJleHAiOjE3Njg0MTg1NjV9.V6K7jjEZMHJR7FW7q2ObOvd3ZZvjz_U-AnzCiA12DQ4
+
+###
+
+
+### Kriva rola korisnik
+GET http://localhost:8080/api/provjera
+Accept: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZEtvcmlzbmlrYSI6Imp1cmUiLCJ1bG9nYSI6ImtvcmlzbmlrIiwiaWF0IjoxNzY4NDE0NjczLCJleHAiOjE3Njg0MTgyNzN9._refOsHcAKPkoUq6qlKPW7LyUF8UCQHpcUx66xbiA1g
+
+###
+
+
+### Prijava korisnika 2
+POST http://localhost:8080/api/prijava
+Content-Type: application/json
+
+{
+  "ime": "jure",
+  "lozinka": "korisnik123"
+}
+
+###
